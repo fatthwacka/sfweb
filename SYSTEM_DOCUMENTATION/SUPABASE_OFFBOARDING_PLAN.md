@@ -1,4 +1,4 @@
-<!-- Copied into the repo 2026-08-21 from ~/.claude/plans/wise-wondering-dragonfly.md (the approved plan). Phases 0, 1 and 1b are DONE (see SUPABASE_OFFBOARDING.md); Phase 2a/2b are the next session's work. Keep this file as the reference plan; update status in SUPABASE_OFFBOARDING.md, not here. -->
+<!-- Copied into the repo 2026-08-21 from ~/.claude/plans/wise-wondering-dragonfly.md (the approved plan). Phases 0, 1 and 1b are DONE (see SUPABASE_OFFBOARDING.md). **Phase 2a/2b/3 are SHELVED INDEFINITELY as of 2026-09-06** — Supabase Free stays as the permanent production DB + auth. This file is kept only as the reference design should that decision ever change; update status in SUPABASE_OFFBOARDING.md, not here. -->
 
 # Supabase Offboarding Plan — sfweb (Slyfox / Netfox)
 
