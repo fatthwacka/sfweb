@@ -755,6 +755,9 @@ ssh slyfox-vps "cd /opt/sfweb && chmod -R 644 public/images && find public -type
 - Fourth pass (`2ad4d6c`): `/stories` no longer 301s to `/stories/` (`express.static(..., { redirect:
   false })` — the built `dist/public/stories/` folder of static post HTML clashed with the route).
   Rollback image: `sfweb-app:rollback-20261204-090408`.
+- Fifth pass (`51cab65`): post slug `testslug` → `how-we-skyrocketed-a-clients-followers-in-90-days`
+  (DB update; static copy renamed) and an orphaned static copy with a broken slug removed.
+  Rollback image: `sfweb-app:rollback-20261204-091136`. Sitemap verified: 31 URLs, new slug listed.
 - ⚠️ **rsync gotcha (zsh):** never put the `--exclude` list in a shell variable — zsh does not
   word-split `$VAR`, so rsync gets ONE bogus exclude and would sync `.git`, `node_modules` and the
   local `.env` over production. Caught by the dry run; always dry-run first and write excludes inline.
