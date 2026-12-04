@@ -37,7 +37,9 @@ const serveStatic = (app: express.Express) => {
     );
   }
 
-  app.use(express.static(distPath));
+  // redirect: false stops a request for a folder (e.g. /stories, which is also a
+  // client route) being 301-redirected to /stories/; it falls through to the app.
+  app.use(express.static(distPath, { redirect: false }));
 
   // fall through to index.html if the file doesn't exist
   app.use("*", (_req, res) => {
@@ -129,7 +131,7 @@ app.use((req, res, next) => {
   }
 
   // In production: serve public directory first, then built client files
-  app.use(express.static(path.resolve(import.meta.dirname, "..", "public")));
+  app.use(express.static(path.resolve(import.meta.dirname, "..", "public"), { redirect: false }));
   serveStatic(app);
 
   // ALWAYS serve the app on the port specified in the environment variable PORT

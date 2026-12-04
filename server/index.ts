@@ -37,7 +37,9 @@ const serveStatic = (app: express.Express) => {
     );
   }
 
-  app.use(express.static(distPath));
+  // redirect: false stops a request for a folder (e.g. /stories, which is also a
+  // client route) being 301-redirected to /stories/; it falls through to the app.
+  app.use(express.static(distPath, { redirect: false }));
 
   // fall through to index.html if the file doesn't exist
   app.use("*", (_req, res) => {
@@ -125,12 +127,12 @@ app.use((req, res, next) => {
   // doesn't interfere with the other routes
   if (app.get("env") === "development") {
     // In development: serve public directory and setup vite
-    app.use(express.static(path.resolve(import.meta.dirname, "..", "public")));
+    app.use(express.static(path.resolve(import.meta.dirname, "..", "public"), { redirect: false }));
     const { setupVite } = await import("./vite");
     await setupVite(app, server);
   } else {
     // In production: serve public directory first, then built client files
-    app.use(express.static(path.resolve(import.meta.dirname, "..", "public")));
+    app.use(express.static(path.resolve(import.meta.dirname, "..", "public"), { redirect: false }));
     serveStatic(app);
   }
 
