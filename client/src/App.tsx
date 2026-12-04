@@ -69,6 +69,8 @@ import VideographyCategory from "@/pages/videography-category";
 import About from "@/pages/about";
 import Pricing from "@/pages/pricing";
 import Contact from "@/pages/contact";
+import Privacy from "@/pages/privacy";
+import Terms from "@/pages/terms";
 import SocialMedia from "@/pages/social-media";
 import WebApps from "@/pages/web-apps";
 import ClientGallery from "@/pages/client-gallery";
@@ -132,6 +134,8 @@ function Router() {
       <Route path="/about" component={About} />
       <Route path="/pricing" component={Pricing} />
       <Route path="/contact" component={Contact} />
+      <Route path="/privacy" component={Privacy} />
+      <Route path="/terms" component={Terms} />
       <Route path="/stories" component={Stories} />
       <Route path="/stories/:slug" component={Story} />
       <Route path="/tools" component={ToolsHub} />
