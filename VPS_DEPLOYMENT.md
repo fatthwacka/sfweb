@@ -747,6 +747,11 @@ ssh slyfox-vps "cd /opt/sfweb && chmod -R 644 public/images && find public -type
   files + `config_data` volume) → rsync with the script's excludes (direct, no `rm -rf` swap) →
   `build app` while live → verify new image bundle (pages + VITE vars) → tag rollback → `down` →
   `up -d --build` → chmod fix → Cloudflare purge. Downtime ≈ 10–16 s per switch-over.
+- Third pass (`5ec1c8f`): `/sitemap.xml` is now an Express route (`server/sitemap.ts`) listing
+  all public pages + every published post; both static `sitemap.xml` files deleted (the root
+  `public/` copy had shadowed the blog generator's, so posts were never listed). Verified live:
+  31 URLs incl. all 7 posts, valid XML, `cf-cache-status: DYNAMIC`. Rollback image for this pass:
+  `sfweb-app:rollback-20261204-082014`.
 - Deployed twice (second pass: list-item font fix). Bundle `index-DOnF3Wr6.js`, Node 22.23.
   Rollback images: `sfweb-app:rollback-20261204-074148` (pre-deploy, Aug build) and
   `sfweb-app:rollback-20261204-074734` (first legal-pages build).
