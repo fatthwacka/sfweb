@@ -752,6 +752,12 @@ ssh slyfox-vps "cd /opt/sfweb && chmod -R 644 public/images && find public -type
   `public/` copy had shadowed the blog generator's, so posts were never listed). Verified live:
   31 URLs incl. all 7 posts, valid XML, `cf-cache-status: DYNAMIC`. Rollback image for this pass:
   `sfweb-app:rollback-20261204-082014`.
+- Fourth pass (`2ad4d6c`): `/stories` no longer 301s to `/stories/` (`express.static(..., { redirect:
+  false })` — the built `dist/public/stories/` folder of static post HTML clashed with the route).
+  Rollback image: `sfweb-app:rollback-20261204-090408`.
+- ⚠️ **rsync gotcha (zsh):** never put the `--exclude` list in a shell variable — zsh does not
+  word-split `$VAR`, so rsync gets ONE bogus exclude and would sync `.git`, `node_modules` and the
+  local `.env` over production. Caught by the dry run; always dry-run first and write excludes inline.
 - Deployed twice (second pass: list-item font fix). Bundle `index-DOnF3Wr6.js`, Node 22.23.
   Rollback images: `sfweb-app:rollback-20261204-074148` (pre-deploy, Aug build) and
   `sfweb-app:rollback-20261204-074734` (first legal-pages build).
