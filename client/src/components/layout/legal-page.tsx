@@ -45,7 +45,7 @@ export function LegalPage({ title, documentTitle, intro, lastUpdated, children }
             <p className="mt-4 text-sm text-muted-foreground">Last updated: {lastUpdated}</p>
           </header>
 
-          <article className="prose prose-invert max-w-none prose-headings:text-salmon prose-h2:text-2xl prose-h2:mt-12 prose-h3:text-white prose-h3:text-lg prose-a:text-cyan prose-a:no-underline hover:prose-a:underline prose-strong:text-white">
+          <article className="legal-content prose prose-invert max-w-none prose-headings:text-salmon prose-h2:text-2xl prose-h2:mt-12 prose-h3:text-white prose-h3:text-lg prose-a:text-cyan prose-a:no-underline hover:prose-a:underline prose-strong:text-white">
             {children}
           </article>
         </div>

@@ -943,3 +943,13 @@
 [data-page] footer a {
   font-family: 'Roboto', sans-serif !important;
 }
+
+/* ==========================================
+ * LEGAL PAGES (/privacy, /terms)
+ * List items inherit the Saira Condensed body font, while paragraphs
+ * use thin Roboto (base.css). Match the lists to the paragraphs.
+ * ========================================== */
+.legal-content li {
+  font-family: 'Roboto', sans-serif;
+  font-weight: 100;
+}
