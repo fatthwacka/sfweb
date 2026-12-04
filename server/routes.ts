@@ -20,6 +20,7 @@ import { gradientRoutes } from './routes/gradients';
 import { categoryHeroesRouter } from './routes/category-heroes';
 import pricingPackagesRouter from './pricing-packages-api';
 import blogRouter from './routes/blog';
+import { getSitemapXml } from './sitemap';
 import aiBlogRouter from './routes/ai-blog';
 import contentManagementRouter from './routes/content-management/index.js';
 import promptEngineRouter from './routes/prompt-engine';
@@ -3730,6 +3731,19 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   // Use the category heroes routes for hero image management
   app.use('/api/category-heroes', categoryHeroesRouter);
+
+  // sitemap.xml is built on request (public pages + published blog posts).
+  // Registered here, before the static file middleware, so it is always the
+  // version served.
+  app.get('/sitemap.xml', async (_req, res) => {
+    try {
+      const xml = await getSitemapXml();
+      res.type('application/xml').set('Cache-Control', 'public, max-age=3600').send(xml);
+    } catch (error) {
+      console.error('Sitemap error:', error);
+      res.status(500).type('text/plain').send('Sitemap unavailable');
+    }
+  });
 
   // Blog and AI content generation routes
   app.use('/api/blog', blogRouter);

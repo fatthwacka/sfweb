@@ -1,6 +1,7 @@
 import fs from 'fs/promises';
 import path from 'path';
 import { supabaseAdmin } from './supabase-auth';
+import { invalidateSitemap } from './sitemap';
 
 interface StaticPageData {
   title: string;
@@ -157,8 +158,8 @@ export class StaticBlogGenerator {
       await fs.writeFile(filePath, pageData.html, 'utf8');
       console.log(`Static file generated: ${filePath}`);
 
-      // Update sitemap
-      await this.updateSitemap();
+      // The sitemap is built on request; drop the cached copy so it includes this change
+      invalidateSitemap();
 
       return true;
     } catch (error) {
@@ -185,8 +186,8 @@ export class StaticBlogGenerator {
         }
       }
 
-      // Update sitemap
-      await this.updateSitemap();
+      // The sitemap is built on request; drop the cached copy so it includes this change
+      invalidateSitemap();
 
       return true;
     } catch (error) {
@@ -417,76 +418,6 @@ export class StaticBlogGenerator {
       })
       .filter(p => p)
       .join('\n\n');
-  }
-
-  /**
-   * Update sitemap.xml with current published posts
-   */
-  private async updateSitemap(): Promise<void> {
-    try {
-      // Get all published blog posts using direct Supabase
-      const { data: publishedPosts, error } = await supabaseAdmin
-        .from('blog_posts')
-        .select('slug, published_at, updated_at')
-        .eq('status', 'published');
-
-      if (error) {
-        console.error('Error fetching published posts for sitemap:', error);
-        return;
-      }
-
-      const siteUrl = process.env.SITE_URL || 'https://slyfox.co.za';
-
-      const sitemapContent = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <!-- Static pages -->
-  <url>
-    <loc>${siteUrl}/</loc>
-    <lastmod>${new Date().toISOString().split('T')[0]}</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
-  </url>
-  <url>
-    <loc>${siteUrl}/about</loc>
-    <lastmod>${new Date().toISOString().split('T')[0]}</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>${siteUrl}/contact</loc>
-    <lastmod>${new Date().toISOString().split('T')[0]}</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>${siteUrl}/photography</loc>
-    <lastmod>${new Date().toISOString().split('T')[0]}</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>${siteUrl}/stories</loc>
-    <lastmod>${new Date().toISOString().split('T')[0]}</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.9</priority>
-  </url>
-
-  <!-- Blog posts -->
-${(publishedPosts || []).map(post => `  <url>
-    <loc>${siteUrl}/stories/${post.slug}</loc>
-    <lastmod>${(post.updated_at || post.published_at || new Date().toISOString()).split('T')[0]}</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>`).join('\n')}
-</urlset>`;
-
-      const sitemapPath = path.join(this.publicDir, 'sitemap.xml');
-      await fs.writeFile(sitemapPath, sitemapContent, 'utf8');
-      
-      console.log(`Sitemap updated: ${sitemapPath} (${publishedPosts.length} blog posts)`);
-    } catch (error) {
-      console.error('Error updating sitemap:', error);
-    }
   }
 
   /**

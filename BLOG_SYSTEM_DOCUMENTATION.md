@@ -156,7 +156,7 @@ Each category has:
 ```
 
 ### Search Engine Features
-- **Automatic sitemaps**: Posts included in site navigation
+- **Automatic sitemap**: `/sitemap.xml` is built on request by `server/sitemap.ts` (public pages plus every published post, cached for an hour and refreshed when a post is published or removed). There is no sitemap file; add new public pages to `STATIC_PAGES` there.
 - **View tracking**: Popular content identification
 - **Related content**: Improved site engagement
 - **Social sharing**: Increased content distribution
