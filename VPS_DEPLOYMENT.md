@@ -734,7 +734,26 @@ ssh slyfox-vps "cd /opt/sfweb && chmod -R 644 public/images && find public -type
 
 # 🎯 DEPLOYMENT HISTORY
 
-**Last Successful Deployment**: 2026-08-21 (Supabase offboarding Phase 1 — media → Google Cloud Storage)
+**Last Successful Deployment**: 2026-12-04 (Privacy Policy + Terms of Service pages)
+
+**Features / Changes Deployed:**
+- New `/privacy` and `/terms` pages (footer links had always 404'd); shared `LegalPage` layout.
+- ⚠️ **VPS drift found and fixed:** `/opt/sfweb/docker-compose.yml` had been edited in place on
+  2026-08-28 (Postgres published on `127.0.0.1:5432` instead of `0.0.0.0:5432`) and never committed.
+  A plain deploy would have re-exposed Postgres publicly. The change is now in the repo (`0b9b910`).
+  **Lesson: before every deploy, dry-run the rsync (`rsync -azn --delete --itemize-changes …`) and
+  read any `*deleting` / unexpected changed files — they reveal edits made directly on the VPS.**
+- Process: commit + push → rsync dry run → backup (`/opt/sfweb-backup-20261204-094109`: compose
+  files + `config_data` volume) → rsync with the script's excludes (direct, no `rm -rf` swap) →
+  `build app` while live → verify new image bundle (pages + VITE vars) → tag rollback → `down` →
+  `up -d --build` → chmod fix → Cloudflare purge. Downtime ≈ 10–16 s per switch-over.
+- Deployed twice (second pass: list-item font fix). Bundle `index-DOnF3Wr6.js`, Node 22.23.
+  Rollback images: `sfweb-app:rollback-20261204-074148` (pre-deploy, Aug build) and
+  `sfweb-app:rollback-20261204-074734` (first legal-pages build).
+- Verification: `/`, `/privacy`, `/terms`, `/admin`, `/client-portal`, logo, favicon, API all 200;
+  NODE_ENV=production; app on `root_default`; Postgres bound to localhost; pages checked in a browser.
+
+**Previous Deployment**: 2026-08-21 (Supabase offboarding Phase 1 — media → Google Cloud Storage)
 
 **Features / Changes Deployed:**
 - All gallery images/videos, preview images and brand assets now served from GCS bucket `sfweb-media`
